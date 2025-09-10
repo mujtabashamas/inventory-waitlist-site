@@ -35,21 +35,24 @@ export default function ComingSoonPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-br from-[#1E3A5F] via-[#2C4A7A] to-[#008C8C]">
-      <div className="max-w-6xl w-full text-center space-y-12">
+    <div className="h-screen flex items-center justify-center px-4 bg-gradient-to-br from-[#1E3A5F] via-[#2C4A7A] to-[#008C8C] overflow-hidden">
+      <div className="max-w-6xl w-full text-center space-y-8">
         {/* Logo + Coming Soon */}
-        <div>
-          <div className="flex items-center justify-center gap-4 h-28" >
-            <div className=" w-28 h-28 bg-white rounded-3xl flex items-center justify-center shadow-xl border-4 border-[#F7C948]">
-              <span className="text-[#008C8C] font-extrabold text-5xl">S</span>
-            </div>
-            <h1 className="text-6xl md:text-8xl font-extrabold text-white drop-shadow-lg mb-2 tracking-tight">
-              INVENTORY
-            </h1>
+        <div className="flex items-center justify-center gap-4 h-28">
+          <div className="h-20 w-20 bg-[#F7C948] rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-xl border-4">
+            <img
+              alt="INVENTORY Logo"
+              loading="lazy"
+              width={48}
+              height={48}
+              decoding="async"
+              className="h-12 w-12 object-contain"
+              src="/logo.webp"
+            />
           </div>
-          <div className="inline-flex items-center bg-[#F7C948] text-[#333333] px-6 py-2 rounded-full text-base md:text-lg font-semibold mt-4 shadow-md">
-            🚀 Coming Soon
-          </div>
+          <h1 className="text-6xl md:text-8xl font-extrabold text-white drop-shadow-lg mb-4 tracking-tight">
+            INVENTORY
+          </h1>
         </div>
 
         {/* Signup Card */}
