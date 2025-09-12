@@ -75,7 +75,8 @@ export default function ComingSoonPage() {
                 🎮 Simple User Interface
               </h3>
               <p className="text-[#333333]">
-                A game-style user interface motivates technicians to log parts usage, improving accuracy and driving higher user adoption.
+                A game-style user interface motivates technicians to log parts
+                usage, improving accuracy and driving higher user adoption.
               </p>
             </div>
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
@@ -83,7 +84,9 @@ export default function ComingSoonPage() {
                 🤖 AI-Powered Optimization
               </h3>
               <p className="text-[#333333]">
-                Built-in AI cleans messy part data and delivers actionable recommendations, helping reduce costs and improve supplier leverage.
+                Built-in AI cleans messy part data and delivers actionable
+                recommendations, helping reduce costs and improve supplier
+                leverage.
               </p>
             </div>
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
@@ -91,7 +94,8 @@ export default function ComingSoonPage() {
                 ☁️ Simple & Reliable Deployment
               </h3>
               <p className="text-[#333333]">
-                Cloud-based and mobile-first with offline capability, INVENTORY delivers fast setup and reliable access without IT complexity.
+                Cloud-based and mobile-first with offline capability, INVENTORY
+                delivers fast setup and reliable access without IT complexity.
               </p>
             </div>
           </div>
@@ -111,8 +115,11 @@ export default function ComingSoonPage() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full bg-[#F7C948] hover:bg-yellow-500 text-[#333333] font-bold py-4 px-8 rounded-xl transition-all duration-300 text-lg shadow-lg hover:shadow-2xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="w-full bg-[#F7C948] hover:bg-yellow-500 text-[#333333] font-bold py-4 px-8 rounded-xl transition-all duration-300 text-lg shadow-lg hover:shadow-2xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
             >
+              {status === "loading" && (
+                <div className="w-5 h-5 border-2 border-[#333333] border-t-transparent rounded-full animate-spin"></div>
+              )}
               {status === "loading" ? "Joining..." : "Join the Waitlist"}
             </button>
           </form>
@@ -120,12 +127,13 @@ export default function ComingSoonPage() {
           {/* Status Messages */}
           {message && (
             <div
-              className={`mt-6 p-4 rounded-xl text-lg font-semibold shadow-md max-w-lg mx-auto ${status === "success"
-                ? "bg-[#E0F7F7] text-[#004D4D]"
-                : status === "error"
+              className={`mt-6 p-4 rounded-xl text-lg font-semibold shadow-md max-w-lg mx-auto ${
+                status === "success"
+                  ? "bg-[#E0F7F7] text-[#004D4D]"
+                  : status === "error"
                   ? "bg-[#FDEDEE] text-[#8C1C1C]"
                   : "bg-[#FFF6DA] text-[#7A6000]"
-                }`}
+              }`}
             >
               {message}
             </div>
