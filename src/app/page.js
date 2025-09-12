@@ -1,36 +1,38 @@
 "use client";
-import { useState } from 'react';
-import logo from '@/assets/logo.webp';
+import { useState } from "react";
+import logo from "@/assets/logo.webp";
+import Image from "next/image";
+
 export default function ComingSoonPage() {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState(''); // 'loading', 'success', 'error'
-  const [message, setMessage] = useState('');
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState(""); // 'loading', 'success', 'error'
+  const [message, setMessage] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('loading');
-    setMessage('');
+    setStatus("loading");
+    setMessage("");
 
     try {
-      const response = await fetch('/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        setStatus('success');
-        setMessage('Successfully joined the waitlist!');
-        setEmail('');
+        setStatus("success");
+        setMessage("Successfully joined the waitlist!");
+        setEmail("");
       } else {
-        setStatus('error');
-        setMessage(data.error || 'Something went wrong');
+        setStatus("error");
+        setMessage(data.error || "Something went wrong");
       }
     } catch (error) {
-      setStatus('error');
-      setMessage('Network error. Please try again.');
+      setStatus("error");
+      setMessage("Network error. Please try again.");
     }
   };
 
@@ -40,14 +42,14 @@ export default function ComingSoonPage() {
         {/* Logo + Coming Soon */}
         <div className="flex items-center justify-center gap-4 h-28">
           <div className="h-20 w-20 bg-[#F7C948] rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-xl border-4">
-            <img
-              alt="INVENTORY Logo"
+            <Image
               loading="lazy"
               width={48}
               height={48}
               decoding="async"
               className="h-12 w-12 object-contain"
-              src={logo}
+              src="/logo.webp"
+              alt="INVENTORY Logo"
             />
           </div>
           <h1 className="text-6xl md:text-8xl font-extrabold text-white drop-shadow-lg mb-4 tracking-tight">
@@ -69,21 +71,30 @@ export default function ComingSoonPage() {
           {/* Feature Boxes */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
-              <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">📦 Smart Tracking</h3>
+              <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">
+                📦 Smart Tracking
+              </h3>
               <p className="text-[#333333]">
-                Keep a real-time view of your stock levels and avoid unexpected shortages.
+                Keep a real-time view of your stock levels and avoid unexpected
+                shortages.
               </p>
             </div>
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
-              <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">⚡ Optimization</h3>
+              <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">
+                ⚡ Optimization
+              </h3>
               <p className="text-[#333333]">
-                Automatically optimize purchase orders to save costs and improve efficiency.
+                Automatically optimize purchase orders to save costs and improve
+                efficiency.
               </p>
             </div>
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
-              <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">🔒 Control</h3>
+              <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">
+                🔒 Control
+              </h3>
               <p className="text-[#333333]">
-                Gain full control with custom reports, analytics, and role-based access.
+                Gain full control with custom reports, analytics, and role-based
+                access.
               </p>
             </div>
           </div>
@@ -96,28 +107,29 @@ export default function ComingSoonPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
               required
-              disabled={status === 'loading'}
+              disabled={status === "loading"}
               className="w-full px-6 py-4 border-2 border-[#1E3A5F] rounded-xl focus:outline-none focus:ring-4 focus:ring-[#008C8C]/40 focus:border-[#008C8C] text-[#333333] placeholder-[#7A7A7A] text-lg disabled:opacity-50"
             />
 
             <button
               type="submit"
-              disabled={status === 'loading'}
+              disabled={status === "loading"}
               className="w-full bg-[#F7C948] hover:bg-yellow-500 text-[#333333] font-bold py-4 px-8 rounded-xl transition-all duration-300 text-lg shadow-lg hover:shadow-2xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
-              {status === 'loading' ? 'Joining...' : 'Join the Waitlist'}
+              {status === "loading" ? "Joining..." : "Join the Waitlist"}
             </button>
           </form>
 
           {/* Status Messages */}
           {message && (
             <div
-              className={`mt-6 p-4 rounded-xl text-lg font-semibold shadow-md max-w-lg mx-auto ${status === 'success'
-                ? 'bg-[#E0F7F7] text-[#004D4D]'
-                : status === 'error'
-                  ? 'bg-[#FDEDEE] text-[#8C1C1C]'
-                  : 'bg-[#FFF6DA] text-[#7A6000]'
-                }`}
+              className={`mt-6 p-4 rounded-xl text-lg font-semibold shadow-md max-w-lg mx-auto ${
+                status === "success"
+                  ? "bg-[#E0F7F7] text-[#004D4D]"
+                  : status === "error"
+                  ? "bg-[#FDEDEE] text-[#8C1C1C]"
+                  : "bg-[#FFF6DA] text-[#7A6000]"
+              }`}
             >
               {message}
             </div>
