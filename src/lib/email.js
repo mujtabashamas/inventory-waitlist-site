@@ -12,56 +12,78 @@ class EmailService {
         to: [email],
         subject: "Welcome to INVENTORY Waitlist! 🎉",
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8f9fa; padding: 20px;">
-              <div style="background: linear-gradient(135deg, #1E3A5F 0%, #2C4A7A 50%, #008C8C 100%); padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 20px;">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 16px; height: 112px;">
-                  <div style="height: 80px; width: 80px; background-color: #F7C948; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 4px solid #fff;">
-                    <img
-                      alt="INVENTORY Logo"
-                      loading="lazy"
-                      width="48"
-                      height="48"
-                      style="height: 48px; width: 48px; object-fit: contain;"
-                      src="https://example.com/logo.webp"
-                    />
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 0;">
+            <!-- Header Card -->
+            <div style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #06b6d4 100%); padding: 40px 30px; text-align: center; border-radius: 0;">
+              <div style="background-color: white; border-radius: 16px; padding: 30px; margin: 0 auto; max-width: 400px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+                <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                  <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #1e40af, #3b82f6); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                    <div style="color: white; font-size: 24px; font-weight: bold;">S</div>
                   </div>
-                  <h1 style="color: white; font-size: 36px; margin: 0; font-weight: bold;">
-                    INVENTORY
-                  </h1>
+                  <div>
+                    <h1 style="color: #1e40af; font-size: 32px; margin: 0; font-weight: 700; letter-spacing: -0.5px;">INVENTORY</h1>
+                    <p style="color: #64748b; font-size: 14px; margin: 4px 0 0 0; font-weight: 500;">Simple Indirect Inventory Management Software</p>
+                  </div>
                 </div>
               </div>
-              <p style="color: #E0F7F7; margin: 10px 0 0 0; font-size: 14px; letter-spacing: 1px;">Simple Indirect Inventory Management Software</p>
             </div>
             
-            <div style="background-color: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-              <h2 style="color: #1E3A5F; font-size: 24px; margin-bottom: 20px;">Welcome to the Future of Inventory Management!</h2>
+            <!-- Main Content Card -->
+            <div style="background-color: white; margin: 20px; padding: 40px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+              <h2 style="color: #1e40af; font-size: 28px; margin-bottom: 24px; font-weight: 700; text-align: center;">Welcome to the Future of Inventory Management!</h2>
               
-              <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
+              <p style="color: #374151; font-size: 16px; line-height: 1.7; margin-bottom: 32px; text-align: center;">
                 Thank you for joining our waitlist! You're now part of an exclusive group that will get early access to INVENTORY.
               </p>
               
-              <div style="background-color: #F7F9FC; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #008C8C;">
-                <h3 style="color: #1E3A5F; margin: 0 0 15px 0; font-size: 18px;">What's Coming:</h3>
-                <ul style="color: #333; margin: 0; padding-left: 20px;">
-                  <li style="margin-bottom: 8px;">📦 <strong>Smart Tracking</strong> - Real-time inventory visibility</li>
-                  <li style="margin-bottom: 8px;">⚡ <strong>Optimization</strong> - Automated purchase order management</li>
-                  <li style="margin-bottom: 8px;">🔒 <strong>Control</strong> - Advanced analytics and reporting</li>
-                </ul>
+              <div style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 24px; border-radius: 12px; margin: 32px 0; border: 1px solid #e2e8f0;">
+                <h3 style="color: #1e40af; margin: 0 0 20px 0; font-size: 20px; font-weight: 600; text-align: center;">What's Coming</h3>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  <div style="display: flex; align-items: center; padding: 12px; background-color: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6, #1e40af); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                      <span style="color: white; font-size: 18px;">📦</span>
+                    </div>
+                    <div>
+                      <div style="color: #1e40af; font-weight: 600; font-size: 16px; margin-bottom: 4px;">Smart Tracking</div>
+                      <div style="color: #64748b; font-size: 14px;">Real-time inventory visibility</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; padding: 12px; background-color: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #06b6d4, #0891b2); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                      <span style="color: white; font-size: 18px;">⚡</span>
+                    </div>
+                    <div>
+                      <div style="color: #1e40af; font-weight: 600; font-size: 16px; margin-bottom: 4px;">Optimization</div>
+                      <div style="color: #64748b; font-size: 14px;">Automated purchase order management</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; padding: 12px; background-color: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                      <span style="color: white; font-size: 18px;">🔒</span>
+                    </div>
+                    <div>
+                      <div style="color: #1e40af; font-weight: 600; font-size: 16px; margin-bottom: 4px;">Control</div>
+                      <div style="color: #64748b; font-size: 14px;">Advanced analytics and reporting</div>
+                    </div>
+                  </div>
+                </div>
               </div>
               
-              <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
+              <p style="color: #374151; font-size: 16px; line-height: 1.7; margin-bottom: 32px; text-align: center;">
                 We'll keep you updated on our progress and notify you as soon as INVENTORY is ready for early access.
               </p>
-            
               
-              <p style="color: #666; font-size: 14px; text-align: center; margin-top: 30px; border-top: 1px solid #E6E6E6; padding-top: 20px;">
-                Best regards,<br>
-                <strong>The INVENTORY Team</strong>
-              </p>
+              <div style="text-align: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid #e5e7eb;">
+                <p style="color: #6b7280; font-size: 14px; margin: 0;">
+                  Best regards,<br>
+                  <strong style="color: #1e40af;">The INVENTORY Team</strong>
+                </p>
+              </div>
             </div>
             
-            <div style="text-align: center; margin-top: 20px;">
-              <p style="color: #666; font-size: 12px;">
+            <!-- Footer -->
+            <div style="text-align: center; margin: 20px; padding: 20px;">
+              <p style="color: #9ca3af; font-size: 12px; margin: 0;">
                 This email was sent because you joined our waitlist at example.com
               </p>
             </div>
