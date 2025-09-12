@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { addToWaitlist, initDatabase } from '@/lib/db';
+import emailService from '@/lib/email';
 
 let dbInitialized = false;
 
@@ -16,9 +17,15 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
     }
 
-    const result = await addToWaitlist(email.toLowerCase().trim());
+    const cleanEmail = email.toLowerCase().trim();
+    const result = await addToWaitlist(cleanEmail);
 
     if (result.success) {
+      // Send welcome email (don't block the response if email fails)
+      emailService.sendWaitlistWelcomeEmail(cleanEmail).catch(error => {
+        console.error('Failed to send welcome email:', error);
+      });
+
       return NextResponse.json(
         { message: 'Successfully added to waitlist', email: result.data.email },
         { status: 201 }

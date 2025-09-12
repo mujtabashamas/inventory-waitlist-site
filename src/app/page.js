@@ -1,6 +1,6 @@
 "use client";
 import { useState } from 'react';
-
+import logo from '@/assets/logo.webp';
 export default function ComingSoonPage() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState(''); // 'loading', 'success', 'error'
@@ -47,7 +47,7 @@ export default function ComingSoonPage() {
               height={48}
               decoding="async"
               className="h-12 w-12 object-contain"
-              src="/logo.webp"
+              src={logo}
             />
           </div>
           <h1 className="text-6xl md:text-8xl font-extrabold text-white drop-shadow-lg mb-4 tracking-tight">
