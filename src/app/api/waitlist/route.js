@@ -27,6 +27,8 @@ export async function POST(request) {
       // Send welcome email (don't block the response if email fails)
       await emailService.sendWaitlistWelcomeEmail(cleanEmail);
 
+      await emailService.sendWaitlistNotificationEmail("user@example.com", result.data);
+
       return NextResponse.json(
         { message: "Successfully added to waitlist", email: result.data.email },
         { status: 201 }
