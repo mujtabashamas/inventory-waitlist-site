@@ -1,6 +1,6 @@
 # INVENTORY - Simple Indirect Inventory Management Software
 
-A coming soon page for INVENTORY with waitlist functionality built with Next.js and PostgreSQL.
+A coming soon page for INVENTORY with waitlist functionality built with Next.js and PostgreSQL
 
 ## Features
 
