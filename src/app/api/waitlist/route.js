@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import { addToWaitlist, initDatabase } from '@/lib/db';
-import emailService from '@/lib/email';
+import { NextResponse } from "next/server";
+import { addToWaitlist, initDatabase } from "@/lib/db";
+import emailService from "@/lib/email";
 
 let dbInitialized = false;
 
@@ -13,8 +13,11 @@ export async function POST(request) {
 
     const { email } = await request.json();
 
-    if (!email || !email.includes('@')) {
-      return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
+    if (!email || !email.includes("@")) {
+      return NextResponse.json(
+        { error: "Valid email is required" },
+        { status: 400 }
+      );
     }
 
     const cleanEmail = email.toLowerCase().trim();
@@ -22,19 +25,20 @@ export async function POST(request) {
 
     if (result.success) {
       // Send welcome email (don't block the response if email fails)
-      emailService.sendWaitlistWelcomeEmail(cleanEmail).catch(error => {
-        console.error('Failed to send welcome email:', error);
-      });
+      await emailService.sendWaitlistWelcomeEmail(cleanEmail);
 
       return NextResponse.json(
-        { message: 'Successfully added to waitlist', email: result.data.email },
+        { message: "Successfully added to waitlist", email: result.data.email },
         { status: 201 }
       );
     }
 
     return NextResponse.json({ error: result.error }, { status: 400 });
   } catch (error) {
-    console.error('API Error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    console.error("API Error:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
   }
 }
