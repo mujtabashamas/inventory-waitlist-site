@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { Resend } from "resend";
 
 class EmailService {
   constructor() {
@@ -8,9 +8,9 @@ class EmailService {
   async sendWaitlistWelcomeEmail(email) {
     try {
       const { data, error } = await this.resend.emails.send({
-        from: process.env.EMAIL_FROM || 'INVENTORY <noreply@example.com>',
+        from: process.env.EMAIL_FROM || "INVENTORY <noreply@example.com>",
         to: [email],
-        subject: 'Welcome to INVENTORY Waitlist! 🎉',
+        subject: "Welcome to INVENTORY Waitlist! 🎉",
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8f9fa; padding: 20px;">
               <div style="background: linear-gradient(135deg, #1E3A5F 0%, #2C4A7A 50%, #008C8C 100%); padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 20px;">
@@ -22,7 +22,7 @@ class EmailService {
                       width="48"
                       height="48"
                       style="height: 48px; width: 48px; object-fit: contain;"
-                      src="/logo.webp"
+                      src="https://example.com/logo.webp"
                     />
                   </div>
                   <h1 style="color: white; font-size: 36px; margin: 0; font-weight: bold;">
@@ -67,33 +67,16 @@ class EmailService {
             </div>
           </div>
         `,
-        text: `
-          Welcome to INVENTORY Waitlist!
-          
-          Thank you for joining our waitlist! You're now part of an exclusive group that will get early access to INVENTORY - Simple Indirect Inventory Management Software.
-          
-          What's Coming:
-          📦 Smart Tracking - Real-time inventory visibility
-          ⚡ Optimization - Automated purchase order management  
-          🔒 Control - Advanced analytics and reporting
-          
-          We'll keep you updated on our progress and notify you as soon as INVENTORY is ready for early access.
-          
-          Best regards,
-          The INVENTORY Team
-          
-          This email was sent because you joined our waitlist at example.com
-        `
       });
 
       if (error) {
-        console.error('Resend API error:', error);
+        console.error("Resend API error:", error);
         return { success: false, error: error.message };
       }
 
       return { success: true, data };
     } catch (error) {
-      console.error('Email sending failed:', error);
+      console.error("Email sending failed:", error);
       return { success: false, error: error.message };
     }
   }
