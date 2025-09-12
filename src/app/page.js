@@ -72,29 +72,26 @@ export default function ComingSoonPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
               <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">
-                📦 Smart Tracking
+                🎮 Simple User Interface
               </h3>
               <p className="text-[#333333]">
-                Keep a real-time view of your stock levels and avoid unexpected
-                shortages.
+                A game-style user interface motivates technicians to log parts usage, improving accuracy and driving higher user adoption.
               </p>
             </div>
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
               <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">
-                ⚡ Optimization
+                🤖 AI-Powered Optimization
               </h3>
               <p className="text-[#333333]">
-                Automatically optimize purchase orders to save costs and improve
-                efficiency.
+                Built-in AI cleans messy part data and delivers actionable recommendations, helping reduce costs and improve supplier leverage.
               </p>
             </div>
             <div className="bg-[#F7F9FC] p-6 rounded-2xl shadow-md border border-[#E6E6E6]">
               <h3 className="text-xl font-bold text-[#1E3A5F] mb-3">
-                🔒 Control
+                ☁️ Simple & Reliable Deployment
               </h3>
               <p className="text-[#333333]">
-                Gain full control with custom reports, analytics, and role-based
-                access.
+                Cloud-based and mobile-first with offline capability, INVENTORY delivers fast setup and reliable access without IT complexity.
               </p>
             </div>
           </div>
@@ -123,13 +120,12 @@ export default function ComingSoonPage() {
           {/* Status Messages */}
           {message && (
             <div
-              className={`mt-6 p-4 rounded-xl text-lg font-semibold shadow-md max-w-lg mx-auto ${
-                status === "success"
-                  ? "bg-[#E0F7F7] text-[#004D4D]"
-                  : status === "error"
+              className={`mt-6 p-4 rounded-xl text-lg font-semibold shadow-md max-w-lg mx-auto ${status === "success"
+                ? "bg-[#E0F7F7] text-[#004D4D]"
+                : status === "error"
                   ? "bg-[#FDEDEE] text-[#8C1C1C]"
                   : "bg-[#FFF6DA] text-[#7A6000]"
-              }`}
+                }`}
             >
               {message}
             </div>
